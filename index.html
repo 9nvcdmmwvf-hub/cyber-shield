@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>درع السيبراني | Cyber Shield</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-pink: #ffeaf3;
+      --bg-blue: #e3f4ff;
+      --bg-mint: #e8fbf6;
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --card-solid: #ffffff;
+      --soft-surface: #fdf6fa;
+      --sky-surface: #eef8ff;
+      --pink-main: #ec6fa6;
+      --pink-dark: #c94882;
+      --pink-soft: #ffd6e8;
+      --blue-main: #3b9ae1;
+      --blue-dark: #1f6fb0;
+      --blue-soft: #cceaff;
+      --mint-main: #23a98a;
+      --mint-soft: #d2f6ed;
+      --amber-main: #e59a24;
+      --amber-soft: #fff2d6;
+      --danger-main: #e14d68;
+      --danger-soft: #ffe0e6;
+      --text-main: #1f2d46;
+      --text-muted: #596985;
+      --border-soft: rgba(236, 111, 166, 0.22);
+      --border-blue: rgba(59, 154, 225, 0.24);
+      --shadow-soft: 0 14px 34px rgba(74, 117, 168, 0.12);
+      --shadow-card: 0 8px 24px rgba(236, 111, 166, 0.10);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 15px;
+      --radius-sm: 11px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(255, 194, 222, 0.72), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(164, 222, 255, 0.72), transparent 45%),
+        radial-gradient(circle at 50% 92%, rgba(255, 225, 238, 0.65), transparent 50%),
+        linear-gradient(135deg, var(--bg-pink) 0%, #f5f3ff 50%, var(--bg-blue) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.7;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* فقاعات ديكورية ناعمة في الخلفية */
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(12px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.65;
+    }
+    .orb-1 {
+      width: 240px;
+      height: 240px;
+      top: -60px;
+      right: -50px;
+      background: linear-gradient(135deg, #ffd1e6, #ffeef6);
+    }
+    .orb-2 {
+      width: 280px;
+      height: 280px;
+      bottom: -80px;
+      left: -60px;
+      background: linear-gradient(135deg, #c6e8ff, #eaf7ff);
+    }
+
+    .app-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 18px 44px;
+    }
+
+    /* الشريط العلوي */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      border: 1.5px solid var(--border-blue);
+      border-radius: var(--radius-lg);
+      padding: 12px 18px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 22px;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text-main);
+    }
+
+    .brand-mini-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--pink-main), var(--blue-main));
+      color: #fff;
+      font-size: 1.15rem;
+      box-shadow: 0 6px 14px rgba(59, 154, 225, 0.25);
+    }
+
+    .hud-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: var(--sky-surface);
+      border: 1px solid var(--border-blue);
+      color: var(--blue-dark);
+    }
+
+    .hud-pill.pink-pill {
+      background: var(--soft-surface);
+      border-color: var(--border-soft);
+      color: var(--pink-dark);
+    }
+
+    .shields-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 1.1rem;
+    }
+
+    .shield-icon {
+      transition: transform 0.25s ease, filter 0.25s ease, opacity 0.25s ease;
+    }
+
+    .shield-icon.lost {
+      opacity: 0.25;
+      filter: grayscale(1);
+      transform: scale(0.85);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      border: 1.5px solid var(--border-blue);
+      background: #ffffff;
+      color: var(--text-main);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 7px 13px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn:hover {
+      background: var(--sky-surface);
+      transform: translateY(-1px);
+    }
+
+    /* شريط التقدم */
+    .progress-box {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 10px 16px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 11px;
+      background: #edf5fc;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(59, 154, 225, 0.16);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--pink-main), #8c82f2, var(--blue-main));
+      transition: width 0.45s ease;
+    }
+
+    /* البطاقات الرئيسية */
+    .main-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      border-radius: var(--radius-xl);
+      padding: 28px 26px;
+      box-shadow: var(--shadow-soft);
+      animation: fadeSlideIn 0.35s ease;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    /* شاشة البداية */
+    .hero-section {
+      text-align: center;
+      padding: 6px 0 18px;
+    }
+
+    .course-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(90deg, var(--pink-soft), var(--blue-soft));
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.85rem, 4.2vw, 2.7rem);
+      font-weight: 900;
+      line-height: 1.25;
+      background: linear-gradient(135deg, var(--pink-dark), var(--blue-dark));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .hero-subtitle {
+      max-width: 680px;
+      margin: 0 auto 18px;
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      font-weight: 600;
+    }
+
+    /* بطاقة أسماء الطالبات في الواجهة */
+    .creators-banner {
+      max-width: 720px;
+      margin: 0 auto 22px;
+      background: linear-gradient(120deg, rgba(255, 214, 232, 0.55), rgba(204, 234, 255, 0.65));
+      border: 1.5px solid #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      box-shadow: 0 6px 18px rgba(59, 154, 225, 0.08);
+    }
+
+    .creators-label {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+      margin-bottom: 8px;
+    }
+
+    .creators-names {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .creator-tag {
+      background: #ffffff;
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 0.98rem;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-soft);
+      box-shadow: 0 4px 10px rgba(236, 111, 166, 0.10);
+    }
+
+    /* شبكة المراحل */
+    .stages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .stage-preview {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      border: 1.5px solid var(--border-blue);
+      text-align: right;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .stage-preview:nth-child(1) {
+      border-color: var(--border-soft);
+      background: linear-gradient(180deg, #ffffff 0%, #fff7fb 100%);
+    }
+
+    .stage-preview:nth-child(2) {
+      background: linear-gradient(180deg, #ffffff 0%, #f3faff 100%);
+    }
+
+    .stage-preview:nth-child(3) {
+      border-color: rgba(35, 169, 138, 0.28);
+      background: linear-gradient(180deg, #ffffff 0%, #f3fcf9 100%);
+    }
+
+    .stage-preview:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .stage-num {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--pink-soft);
+      color: var(--pink-dark);
+      margin-bottom: 8px;
+    }
+
+    .stage-preview:nth-child(2) .stage-num {
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+    }
+
+    .stage-preview:nth-child(3) .stage-num {
+      background: var(--mint-soft);
+      color: #137a62;
+    }
+
+    .stage-preview h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 5px;
+      color: var(--text-main);
+    }
+
+    .stage-preview p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* الأزرار الرئيسية */
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink-main), var(--blue-main));
+      color: #ffffff;
+      border: none;
+      border-radius: 16px;
+      padding: 13px 28px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(59, 154, 225, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 26px rgba(236, 111, 166, 0.28);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--blue-dark);
+      border: 2px solid var(--blue-soft);
+      border-radius: 16px;
+      padding: 12px 22px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-secondary:hover {
+      background: var(--sky-surface);
+      border-color: var(--blue-main);
+    }
+
+    /* دليل المشروع */
+    .guide-box {
+      margin-top: 24px;
+      background: #ffffff;
+      border: 1.5px solid var(--border-blue);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      text-align: right;
+    }
+
+    .guide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px dashed var(--blue-soft);
+    }
+
+    .guide-header h2 {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--blue-dark);
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .guide-item {
+      background: var(--soft-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .guide-item:nth-child(even) {
+      background: var(--sky-surface);
+      border-color: var(--border-blue);
+    }
+
+    .guide-item h4 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--pink-dark);
+      margin-bottom: 6px;
+    }
+
+    .guide-item:nth-child(even) h4 {
+      color: var(--blue-dark);
+    }
+
+    .guide-item p,
+    .guide-item li {
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .guide-item ul {
+      padding-right: 18px;
+    }
+
+    .team-roles-box {
+      background: linear-gradient(120deg, #fff6fa, #f0f9ff);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .team-roles-box h4 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .roles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+    }
+
+    .role-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 10px 12px;
+      border: 1px solid rgba(59, 154, 225, 0.2);
+      font-size: 0.88rem;
+    }
+
+    .role-card strong {
+      display: block;
+      color: var(--pink-dark);
+      font-size: 0.94rem;
+      margin-bottom: 2px;
+    }
+
+    .safety-note {
+      background: var(--amber-soft);
+      border: 1.5px solid rgba(229, 154, 36, 0.35);
+      color: #6f4707;
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    /* شاشة اللعب */
+    .challenge-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stage-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      background: var(--pink-soft);
+      color: var(--pink-dark);
+    }
+
+    .q-counter {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+      background: var(--sky-surface);
+      padding: 5px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-blue);
+    }
+
+    .question-title {
+      font-size: clamp(1.2rem, 2.6vw, 1.55rem);
+      font-weight: 900;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .scenario-box {
+      background: linear-gradient(135deg, #fff7fb 0%, #f2f9ff 100%);
+      border: 1.5px solid var(--border-blue);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      font-size: 0.98rem;
+      color: var(--text-main);
+    }
+
+    .msg-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+      background: #ffffff;
+      border: 1px dashed var(--border-blue);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+    }
+
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 11px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      background: #ffffff;
+      border: 2px solid rgba(59, 154, 225, 0.22);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--pink-main);
+      background: #fff8fc;
+      transform: translateX(-3px);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-key {
+      min-width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      font-size: 0.86rem;
+      font-weight: 900;
+      background: var(--sky-surface);
+      color: var(--blue-dark);
+      border: 1px solid var(--border-blue);
+      flex-shrink: 0;
+    }
+
+    .option-text {
+      flex: 1;
+    }
+
+    .option-btn.correct {
+      background: var(--mint-soft);
+      border-color: var(--mint-main);
+      color: #0e5c4a;
+    }
+
+    .option-btn.correct .option-key {
+      background: var(--mint-main);
+      color: #ffffff;
+      border-color: var(--mint-main);
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger-main);
+      color: #8c1d32;
+    }
+
+    .option-btn.wrong .option-key {
+      background: var(--danger-main);
+      color: #ffffff;
+      border-color: var(--danger-main);
+    }
+
+    /* صندوق التغذية الراجعة */
+    .feedback-box {
+      display: none;
+      margin-top: 18px;
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      animation: fadeSlideIn 0.25s ease;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.success {
+      background: #e9fbf5;
+      border: 1.5px solid var(--mint-main);
+      color: #0f5a48;
+    }
+
+    .feedback-box.error {
+      background: #fff0f3;
+      border: 1.5px solid var(--danger-main);
+      color: #84192e;
+    }
+
+    .feedback-title {
+      font-weight: 900;
+      font-size: 1.03rem;
+      margin-bottom: 4px;
+    }
+
+    .feedback-text {
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+
+    .next-wrap {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 18px;
+    }
+
+    /* شاشة النهاية */
+    .result-box {
+      text-align: center;
+      padding: 10px 6px;
+    }
+
+    .result-medal {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 14px;
+      border-radius: 26px;
+      display: grid;
+      place-items: center;
+      font-size: 2.5rem;
+      background: linear-gradient(135deg, var(--pink-soft), var(--blue-soft));
+      border: 2px solid #ffffff;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .result-title {
+      font-size: clamp(1.6rem, 3.6vw, 2.2rem);
+      font-weight: 900;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .result-desc {
+      max-width: 620px;
+      margin: 0 auto 20px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stats-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 15px;
+      border: 1.5px solid var(--border-blue);
+    }
+
+    .stat-card:nth-child(odd) {
+      border-color: var(--border-soft);
+      background: #fff9fc;
+    }
+
+    .stat-val {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--blue-dark);
+    }
+
+    .stat-card:nth-child(odd) .stat-val {
+      color: var(--pink-dark);
+    }
+
+    .stat-lbl {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 600px) {
+      .main-card {
+        padding: 20px 16px;
+        border-radius: 22px;
+      }
+      .topbar {
+        padding: 10px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <div class="app-wrapper">
+    <!-- الشريط العلوي -->
+    <header class="topbar">
+      <div class="brand-mini" onclick="goHome()" style="cursor:pointer;" title="العودة للرئيسية">
+        <span class="brand-mini-badge">🛡️</span>
+        <span>درع السيبراني | Cyber Shield</span>
+      </div>
+
+      <div class="hud-stats">
+        <div class="hud-pill pink-pill">
+          <span>الدروع:</span>
+          <span class="shields-row" id="shieldsDisplay">
+            <span class="shield-icon" id="s1">🛡️</span>
+            <span class="shield-icon" id="s2">🛡️</span>
+            <span class="shield-icon" id="s3">🛡️</span>
+          </span>
+        </div>
+
+        <div class="hud-pill">
+          <span>⭐ النقاط:</span>
+          <span id="scoreDisplay">0</span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="icon-btn" id="soundToggleBtn" onclick="toggleSound()" title="تشغيل أو كتم الصوت">
+          <span id="soundIcon">🔊</span>
+          <span id="soundLabel">الصوت</span>
+        </button>
+        <button class="icon-btn" onclick="goHome()" title="الرئيسية">
+          <span>🏠</span>
+          <span>الرئيسية</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- شريط التقدم -->
+    <div class="progress-box">
+      <div class="progress-meta">
+        <span id="progressStageText">جاهزة لبدء التحدي</span>
+        <span id="progressPercentText">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+      </div>
+    </div>
+
+    <!-- البطاقة الرئيسية -->
+    <main class="main-card">
+      <!-- شاشة البداية -->
+      <section class="screen active" id="homeScreen">
+        <div class="hero-section">
+          <div class="course-chip">💻 مشروع مادة الأمن السيبراني • لعبة تعليمية تفاعلية</div>
+          <h1 class="hero-title">درع السيبراني — Cyber Shield</h1>
+          <p class="hero-subtitle">
+            اختبري وعيكِ الرقمي وحمي درعكِ عبر مواقف وتحديات أمنية عملية في التصيد الاحتيالي، وقوة كلمات المرور، والهندسة الاجتماعية والشبكات العامة.
+          </p>
+
+          <!-- أسماء الطالبات -->
+          <div class="creators-banner">
+            <div class="creators-label">✨ إعداد وتنفيذ الطالبات ✨</div>
+            <div class="creators-names">
+              <span class="creator-tag">لانا السهلي</span>
+              <span class="creator-tag">مياسم الشميري</span>
+              <span class="creator-tag">ريوف عبد الرحمن</span>
+            </div>
+          </div>
+
+          <div class="stages-grid">
+            <div class="stage-preview">
+              <span class="stage-num">المرحلة 1</span>
+              <h3>🎣 كاشف التصيد الاحتيالي</h3>
+              <p>تحليل الرسائل والروابط المشبوهة وتمييز الحيلة الاحتيالية عن الرسالة الموثوقة.</p>
+            </div>
+            <div class="stage-preview">
+              <span class="stage-num">المرحلة 2</span>
+              <h3>🔐 حصن كلمات المرور</h3>
+              <p>مقارنة كلمات المرور بالاختيارات الذكية وتفعيل المصادقة الثنائية وحماية الحسابات.</p>
+            </div>
+            <div class="stage-preview">
+              <span class="stage-num">المرحلة 3</span>
+              <h3>🌐 مواقف الشبكات والهندسة</h3>
+              <p>اتخاذ القرار السليم في شبكات Wi-Fi العامة ومحاولات الهندسة الاجتماعية.</p>
+            </div>
+          </div>
+
+          <div class="cta-row">
+            <button class="btn-primary" onclick="startGame()">
+              <span>🚀 ابدئي التحدي الآن</span>
+            </button>
+            <button class="btn-secondary" onclick="toggleGuide()">
+              <span>📘 دليل المشروع والعرض</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- دليل المشروع -->
+        <div class="guide-box" id="projectGuide" style="display: none;">
+          <div class="guide-header">
+            <h2>📘 بطاقة مشروع «درع السيبراني | Cyber Shield»</h2>
+            <button class="icon-btn" onclick="toggleGuide()">إخفاء الدليل</button>
+          </div>
+
+          <div class="guide-grid">
+            <div class="guide-item">
+              <h4>💡 فكرة المشروع</h4>
+              <p>لعبة ويب تعليمية تفاعلية تحوّل مفاهيم الأمن السيبراني إلى مواقف عملية واختيارات فورية مع تغذية راجعة تشرح سبب الأمان أو الخطر.</p>
+            </div>
+
+            <div class="guide-item">
+              <h4>🎯 أهداف المشروع</h4>
+              <ul>
+                <li>نشر الوعي الرقمي وتنمية مهارة اتخاذ القرار الآمن.</li>
+                <li>تعزيز ممارسات حماية الحسابات وكلمات المرور.</li>
+                <li>الوقاية من التصيد الاحتيالي والهندسة الاجتماعية والشبكات غير الآمنة.</li>
+              </ul>
+            </div>
+
+            <div class="guide-item">
+              <h4>⚙️ آلية العمل</h4>
+              <p>تبدأ اللاعبة بـ 3 دروع واقية، وتنتقل عبر 9 تحديات موزعة على 3 مراحل؛ الإجابة الصحيحة تمنح نقاطاً، والخطأ يخصم درعاً مع شرح علمي فوري.</p>
+            </div>
+
+            <div class="guide-item">
+              <h4>🛠️ الأدوات والبرامج المستخدمة</h4>
+              <p>تم بناء الواجهة والتفاعل باستخدام تقنيات الويب الحديثة (HTML5, CSS3, JavaScript) مع مؤثرات صوتية برمجية وتصميم متجاوب.</p>
+            </div>
+          </div>
+
+          <div class="team-roles-box">
+            <h4>👩‍💻 فريق العمل وتوزيع الأدوار المقترح للعرض</h4>
+            <div class="roles-grid">
+              <div class="role-card">
+                <strong>لانا السهلي</strong>
+                <span>عرض فكرة المشروع والأهداف واستعراض واجهة التحدي.</span>
+              </div>
+              <div class="role-card">
+                <strong>مياسم الشميري</strong>
+                <span>شرح آلية العمل وتطبيق تحديات التصيد وكلمات المرور.</span>
+              </div>
+              <div class="role-card">
+                <strong>ريوف عبد الرحمن</strong>
+                <span>شرح الأدوات المستخدمة ومواقف الشبكات والرسالة الختامية.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="safety-note">
+            ⚠️ تنبيه توعوي: جميع السيناريوهات والنماذج في اللعبة تعليمية ومحاكاة آمنة بالكامل ولا تتضمن أي اختراق أو وصول غير مصرح به.
+          </div>
+        </div>
+      </section>
+
+      <!-- شاشة الأسئلة -->
+      <section class="screen" id="gameScreen">
+        <div class="challenge-header">
+          <span class="stage-badge" id="currentStageBadge">المرحلة 1: التصيد الاحتيالي</span>
+          <span class="q-counter" id="questionCounter">سؤال 1 من 9</span>
+        </div>
+
+        <h2 class="question-title" id="questionTitle">عنوان السؤال</h2>
+
+        <div class="scenario-box" id="scenarioBox"></div>
+
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="feedback-box" id="feedbackBox">
+          <div class="feedback-title" id="feedbackTitle"></div>
+          <div class="feedback-text" id="feedbackText"></div>
+        </div>
+
+        <div class="next-wrap">
+          <button class="btn-primary" id="nextBtn" style="display: none;" onclick="nextQuestion()">
+            <span id="nextBtnLabel">السؤال التالي ⬅️</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- شاشة النهاية -->
+      <section class="screen" id="resultScreen">
+        <div class="result-box">
+          <div class="result-medal" id="resultMedal">🏆</div>
+          <h2 class="result-title" id="resultTitle">أحسنتِ يا بطلة الأمن السيبراني!</h2>
+          <p class="result-desc" id="resultDesc"></p>
+
+          <div class="stats-summary">
+            <div class="stat-card">
+              <div class="stat-val" id="finalScore">0</div>
+              <div class="stat-lbl">مجموع النقاط</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val" id="finalCorrect">0 / 9</div>
+              <div class="stat-lbl">الإجابات الصحيحة</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val" id="finalShields">3 / 3</div>
+              <div class="stat-lbl">الدروع المتبقية</div>
+            </div>
+          </div>
+
+          <div class="creators-banner" style="margin-bottom: 18px;">
+            <div class="creators-label">مشروع درع السيبراني (Cyber Shield) — إعداد الطالبات</div>
+            <div class="creators-names">
+              <span class="creator-tag">لانا السهلي</span>
+              <span class="creator-tag">مياسم الشميري</span>
+              <span class="creator-tag">ريوف عبد الرحمن</span>
+            </div>
+          </div>
+
+          <div class="cta-row">
+            <button class="btn-primary" onclick="startGame()">
+              <span>🔄 إعادة اللعب</span>
+            </button>
+            <button class="btn-secondary" onclick="goHomeAndOpenGuide()">
+              <span>📘 عرض دليل المشروع</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-note">
+      درع السيبراني (Cyber Shield) • إعداد: لانا السهلي، مياسم الشميري، ريوف عبد الرحمن
+    </footer>
+  </div>
+
+  <script>
+    const challenges = [
+      // المرحلة 1: التصيد الاحتيالي
+      {
+        stage: "المرحلة 1: كاشف التصيد الاحتيالي",
+        title: "رسالة عاجلة لتحديث بيانات الحساب",
+        meta: "المصدر: support-security-alert-update.com | النوع: بريد إلكتروني",
+        scenario: "وصلتكِ رسالة تفيد بأنه سيتم إغلاق حسابكِ خلال ساعتين ما لم تضغطي على الرابط المرفق وتدخلي اسم المستخدم وكلمة المرور فوراً.",
+        options: [
+          "أضغط على الرابط فوراً وأدخل بياناتي حتى لا يُغلق الحساب",
+          "أتجاهل الرابط وأتحقق من حسابي مباشرة عبر التطبيق أو الموقع الرسمي المعروف",
+          "أرسل كلمة المرور للمرسل للتأكد من أن الحساب يخصني"
+        ],
+        correct: 1,
+        explain: "التصيد الاحتيالي يعتمد غالباً على استعجال الضحية وروابط تشبه المواقع الرسمية؛ التحقق من المصدر الرسمي مباشرة هو التصرف الآمن."
+      },
+      {
+        stage: "المرحلة 1: كاشف التصيد الاحتيالي",
+        title: "إشعار جائزة وهدية غير متوقعة",
+        meta: "المصدر: رقم مجهول + رابط مختصر | النوع: رسالة نصية SMS",
+        scenario: "استلمتِ رسالة نصية: «مبروك! تم اختياركِ للفوز بجهاز ذكي، أكدي بياناتكِ وسددي رسوم شحن رمزية عبر الرابط التالي».",
+        options: [
+          "أدخل رقم البطاقة البنكية لأن الرسوم بسيطة جداً",
+          "أعيد توجيه الرسالة لكل صديقاتي ليستفدن من الجائزة",
+          "أعتبرها رسالة احتيالية وأحذفها ولا أدخل أي بيانات مالية أو شخصية"
+        ],
+        correct: 2,
+        explain: "الوعود بالجوائز المفاجئة وطلب بيانات أو مبالغ عبر روابط مجهولة من أبرز علامات الاحتيال الرقمي."
+      },
+      {
+        stage: "المرحلة 1: كاشف التصيد الاحتيالي",
+        title: "فحص عنوان الرابط قبل الفتح",
+        meta: "الموقف: تصفح رابط مشارك في محادثة جماعية",
+        scenario: "أرسل أحد الحسابات رابطاً يبدو كأنه منصة تعليمية، لكن عند التدقيق يظهر اسم نطاق غريب بحروف مضافة مثل: school-portal-login-verify.xyz.",
+        options: [
+          "لا أفتح الرابط المشبوه وأتأكد من النطاق الرسمي للمنصة التعليمية",
+          "أفتح الرابط وأسجل دخولاً بحسابي الأساسي لارى هل يعمل",
+          "أحفظ الرابط في المفضلة لاستخدامه لاحقاً"
+        ],
+        correct: 0,
+        explain: "مراجعة عنوان النطاق (Domain) تكشف الروابط المزيفة التي تحاكي المواقع الحقيقية."
+      },
+
+      // المرحلة 2: كلمات المرور (اختيارات فقط)
+      {
+        stage: "المرحلة 2: حصن كلمات المرور",
+        title: "اختاري أقوى كلمة مرور لحماية حسابكِ",
+        meta: "التحدي: مقارنة قوة كلمات المرور",
+        scenario: "تريدين إنشاء كلمة مرور قوية لحسابكِ الدراسي أو الشخصي؛ أي خيار من التالي يُعد الأكثر أماناً وصعوبة في التخمين؟",
+        options: [
+          "Lana2026",
+          "123456789",
+          "Tr#9mP!2026@Shield"
+        ],
+        correct: 2,
+        explain: "كلمة المرور القوية تجمع بين الطول الكافي والحروف الكبيرة والصغيرة والأرقام والرموز، وتبتعد عن الأسماء والسنوات أو التسلسلات السهلة."
+      },
+      {
+        stage: "المرحلة 2: حصن كلمات المرور",
+        title: "طبقة حماية إضافية بجانب كلمة المرور",
+        meta: "التحدي: حماية الحسابات من الاختراق",
+        scenario: "ما الميزة الأمنية التي تضيف خطوة تحقق ثانية (مثل رمز مؤقت أو تطبيق مصادقة) حتى لو عرِف مهاجم كلمة المرور؟",
+        options: [
+          "المصادقة الثنائية (2FA)",
+          "إيقاف قفل الشاشة التلقائي",
+          "استخدام نفس كلمة المرور في جميع المواقع"
+        ],
+        correct: 0,
+        explain: "المصادقة الثنائية (2FA) توفر خط دفاع إضافياً مهماً جداً يمنع الدخول غير المصرح به حتى عند تسرب كلمة المرور."
+      },
+      {
+        stage: "المرحلة 2: حصن كلمات المرور",
+        title: "إدارة كلمات المرور المتعددة بأمان",
+        meta: "التحدي: أفضل ممارسة لحفظ كلمات المرور",
+        scenario: "لديكِ حسابات متعددة في منصات مختلفة، وتريدين تجنب نسيانها أو تكرار كلمة مرور واحدة؛ ما الخيار الأفضل؟",
+        options: [
+          "كتابتها على ورقة ملصقة على شاشة الجهاز في مكان عام",
+          "استخدام كلمة مرور فريدة لكل حساب وحفظها في مدير كلمات مرور موثوق",
+          "مشاركة كلمات المرور في ملاحظة عامة مع الآخرين"
+        ],
+        correct: 1,
+        explain: "تخصيص كلمة مرور مختلفة لكل حساب يمنع اختراق بقية حساباتكِ إذا تعرض موقع واحد لتسريب بيانات."
+      },
+
+      // المرحلة 3: الهندسة الاجتماعية والشبكات العامة
+      {
+        stage: "المرحلة 3: مواقف الشبكات والهندسة",
+        title: "الاتصال بشبكة Wi-Fi عامة مجانية",
+        meta: "المكان: مقهى أو مكان عام | الشبكة: Free_Public_WiFi",
+        scenario: "أنتِ متصلة بشبكة إنترنت عامة مجانية غير مشفرة، وتحتاجين للدخول إلى حساب بنكي أو بريد حساس؛ ما التصرف الصحيح؟",
+        options: [
+          "أدخل البيانات الحساسة فوراً لأن الشبكة مجانية ومتاحة للجميع",
+          "أتجنب إدخال البيانات الحساسة على الشبكات العامة وأستخدم شبكة موثوقة أو اتصالاً آمناً",
+          "أُبقي خاصية مشاركة الملفات مفتوحة للجميع طوال الجلسة"
+        ],
+        correct: 1,
+        explain: "الشبكات العامة المفتوحة أقل أماناً وقد تتعرض لمراقبة البيانات؛ تأجيل العمليات الحساسة أو استخدام اتصال آمن يحمي معلوماتكِ."
+      },
+      {
+        stage: "المرحلة 3: مواقف الشبكات والهندسة",
+        title: "انتحال صفة الدعم الفني عبر الهاتف أو المحادثة",
+        meta: "الموقف: هندسة اجتماعية",
+        scenario: "يتواصل معكِ شخص يدّعي أنه من الدعم الفني ويطلب رمز التحقق الذي وصلكِ على هاتفكِ لإصلاح مشكلة في حسابكِ.",
+        options: [
+          "أعطيه الرمز فوراً لأنه يزعم أنه من الدعم الفني",
+          "أرفض مشاركة رمز التحقق نهائياً لأن الدعم الحقيقي لا يطلب رموز التحقق الخاصة بكِ",
+          "أرسل له الرمز ثم أطلب منه إغلاق الحساب"
+        ],
+        correct: 1,
+        explain: "رموز التحقق سرية وشخصية؛ طلبها من قِبل أي جهة يتظاهر صاحبها بالدعم هو أسلوب شائع في الهندسة الاجتماعية."
+      },
+      {
+        stage: "المرحلة 3: مواقف الشبكات والهندسة",
+        title: "تحديث النظام والتطبيقات بانتظام",
+        meta: "الموقف: الصيانة الوقائية للأجهزة",
+        scenario: "ظهر لكِ إشعار لتحديث أمني للنظام أو المتصفح؛ لماذا يُعد تثبيت التحديثات الأمنية خطوة أساسية في الأمن السيبراني؟",
+        options: [
+          "لأنها تعطل الجهاز وتبطئ عمله للأبد",
+          "لأنها تسد الثغرات الأمنية المكتشفة وتقوي حماية الجهاز ضد البرمجيات الخبيثة",
+          "لأنها تحذف جميع ملفات النظام تلقائياً"
+        ],
+        correct: 1,
+        explain: "التحديثات الأمنية تعالج نقاط الضعف والثغرات التي قد تستغلها الهجمات الإلكترونية، لذلك يُنصح بتثبيتها بانتظام."
+      }
+    ];
+
+    let currentIndex = 0;
+    let score = 0;
+    let shields = 3;
+    let correctCount = 0;
+    let answered = false;
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function ensureAudio() {
+      if (!soundEnabled) return null;
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(type) {
+      if (!soundEnabled) return;
+      const ctx = ensureAudio();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      if (type === 'correct') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(587.33, now);
+        osc.frequency.setValueAtTime(880, now + 0.11);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        osc.start(now);
+        osc.stop(now + 0.28);
+      } else if (type === 'wrong') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(280, now);
+        osc.frequency.linearRampToValueAtTime(185, now + 0.24);
+        gain.gain.setValueAtTime(0.15, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+        osc.start(now);
+        osc.stop(now + 0.26);
+      } else {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.setValueAtTime(659.25, now + 0.1);
+        osc.frequency.setValueAtTime(783.99, now + 0.2);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+        osc.start(now);
+        osc.stop(now + 0.36);
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+      document.getElementById('soundLabel').textContent = soundEnabled ? 'الصوت' : 'صامت';
+      if (soundEnabled) {
+        ensureAudio();
+        playTone('click');
+      }
+    }
+
+    function updateHUD() {
+      document.getElementById('scoreDisplay').textContent = score;
+      for (let i = 1; i <= 3; i++) {
+        const el = document.getElementById('s' + i);
+        if (i <= shields) {
+          el.classList.remove('lost');
+        } else {
+          el.classList.add('lost');
+        }
+      }
+
+      const activeScreen = document.querySelector('.screen.active')?.id;
+      let percent = 0;
+      let stageText = "جاهزة لبدء التحدي";
+
+      if (activeScreen === 'gameScreen') {
+        percent = Math.round((currentIndex / challenges.length) * 100);
+        stageText = challenges[currentIndex].stage;
+      } else if (activeScreen === 'resultScreen') {
+        percent = 100;
+        stageText = "اكتملت جميع التحديات";
+      }
+
+      document.getElementById('progressBar').style.width = percent + '%';
+      document.getElementById('progressPercentText').textContent = percent + '%';
+      document.getElementById('progressStageText').textContent = stageText;
+    }
+
+    function showScreen(screenId) {
+      document.querySelectorAll('.screen').forEach(sc => sc.classList.remove('active'));
+      document.getElementById(screenId).classList.add('active');
+      updateHUD();
+    }
+
+    function goHome() {
+      showScreen('homeScreen');
+    }
+
+    function toggleGuide() {
+      const guide = document.getElementById('projectGuide');
+      const isHidden = guide.style.display === 'none';
+      guide.style.display = isHidden ? 'block' : 'none';
+      if (isHidden) {
+        guide.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function goHomeAndOpenGuide() {
+      showScreen('homeScreen');
+      const guide = document.getElementById('projectGuide');
+      guide.style.display = 'block';
+      guide.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function startGame() {
+      ensureAudio();
+      playTone('click');
+      currentIndex = 0;
+      score = 0;
+      shields = 3;
+      correctCount = 0;
+      showScreen('gameScreen');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      answered = false;
+      const item = challenges[currentIndex];
+
+      document.getElementById('currentStageBadge').textContent = item.stage;
+      document.getElementById('questionCounter').textContent = `سؤال ${currentIndex + 1} من ${challenges.length}`;
+      document.getElementById('questionTitle').textContent = item.title;
+
+      document.getElementById('scenarioBox').innerHTML = `
+        <div class="msg-meta">${item.meta}</div>
+        <p>${item.scenario}</p>
+      `;
+
+      const optionsList = document.getElementById('optionsList');
+      optionsList.innerHTML = '';
+      const keys = ['أ', 'ب', 'ج'];
+
+      item.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerHTML = `
+          <span class="option-key">${keys[idx]}</span>
+          <span class="option-text">${optText}</span>
+        `;
+        btn.onclick = () => selectOption(idx, btn);
+        optionsList.appendChild(btn);
+      });
+
+      const fb = document.getElementById('feedbackBox');
+      fb.className = 'feedback-box';
+      fb.style.display = 'none';
+
+      const nextBtn = document.getElementById('nextBtn');
+      nextBtn.style.display = 'none';
+      document.getElementById('nextBtnLabel').textContent =
+        currentIndex === challenges.length - 1 ? 'عرض النتيجة النهائية 🏆' : 'السؤال التالي ⬅️';
+
+      updateHUD();
+    }
+
+    function selectOption(chosenIdx, clickedBtn) {
+      if (answered) return;
+      answered = true;
+
+      const item = challenges[currentIndex];
+      const allBtns = document.querySelectorAll('.option-btn');
+      allBtns.forEach(b => (b.disabled = true));
+
+      const fb = document.getElementById('feedbackBox');
+      const fbTitle = document.getElementById('feedbackTitle');
+      const fbText = document.getElementById('feedbackText');
+
+      fb.style.display = 'block';
+      fb.classList.add('show');
+
+      if (chosenIdx === item.correct) {
+        clickedBtn.classList.add('correct');
+        score += 100;
+        correctCount += 1;
+        playTone('correct');
+        fb.classList.remove('error');
+        fb.classList.add('success');
+        fbTitle.textContent = '✅ إجابة صحيحة! (+100 نقطة)';
+        fbText.textContent = item.explain;
+      } else {
+        clickedBtn.classList.add('wrong');
+        allBtns[item.correct].classList.add('correct');
+        shields = Math.max(0, shields - 1);
+        playTone('wrong');
+        fb.classList.remove('success');
+        fb.classList.add('error');
+        fbTitle.textContent = '🛡️ تنبيه أمني! (-1 درع)';
+        fbText.textContent = item.explain;
+      }
+
+      updateHUD();
+      document.getElementById('nextBtn').style.display = 'inline-flex';
+    }
+
+    function nextQuestion() {
+      if (currentIndex < challenges.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      showScreen('resultScreen');
+      playTone('win');
+
+      document.getElementById('finalScore').textContent = score;
+      document.getElementById('finalCorrect').textContent = `${correctCount} / ${challenges.length}`;
+      document.getElementById('finalShields').textContent = `${shields} / 3`;
+
+      const medalEl = document.getElementById('resultMedal');
+      const titleEl = document.getElementById('resultTitle');
+      const descEl = document.getElementById('resultDesc');
+
+      if (correctCount >= 8 && shields >= 2) {
+        medalEl.textContent = '👑';
+        titleEl.textContent = 'مذهلة! قائدة درع السيبراني';
+        descEl.textContent = 'أداء متميز ووعي عالٍ في مواجهة التهديدات الرقمية وحماية الحسابات والشبكات.';
+      } else if (correctCount >= 5) {
+        medalEl.textContent = '🛡️';
+        titleEl.textContent = 'أحسنتِ! حامية رقمية واعدة';
+        descEl.textContent = 'نجحتِ في تجاوز أغلب التحديات بنجاح، ومراجعة الشروحات ستجعل دفاعكِ أقوى.';
+      } else {
+        medalEl.textContent = '🌱';
+        titleEl.textContent = 'بداية موفقة نحو وعي رقمي أقوى';
+        descEl.textContent = 'كل محاولة تبني خبرة جديدة في الأمن السيبراني؛ جرّبي إعادة اللعب لتعزيز النقاط والدروع.';
+      }
+    }
+
+    updateHUD();
+  </script>
+</body>
+</html>
